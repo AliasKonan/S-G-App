@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160b10">
+<title>S & G — Nuestra complicidad</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #54202f, #160b10 65%);
+  color: #f8e9e9;
+  font-family: Georgia, serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 22px;
+  border: 1px solid rgba(218,174,112,.45);
+  border-radius: 22px;
+  background: rgba(20,8,13,.55);
+  box-shadow: 0 0 35px rgba(0,0,0,.35);
+}
+
+h1 {
+  color: #e5bd82;
+  font-size: 55px;
+  font-style: italic;
+  font-weight: normal;
+  margin: 10px 0 20px;
+}
+
+.line {
+  width: 75px;
+  height: 1px;
+  background: #c69b64;
+  margin: 22px auto;
+}
+
+.welcome {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #ead9dc;
+}
+
+h2 {
+  color: #e5bd82;
+  font-weight: normal;
+  font-size: 19px;
+  margin-top: 35px;
+}
+
+.counter {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.unit {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(218,174,112,.35);
+  border-radius: 12px;
+  padding: 15px 10px;
+  min-width: 75px;
+}
+
+.number {
+  display: block;
+  font-size: 27px;
+  color: #e5bd82;
+}
+
+.label {
+  font-size: 11px;
+  color: #d7c2c6;
+}
+
+footer {
+  margin-top: 35px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #b99b83;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>S & G</h1>
+
+<div class="line"></div>
+
+<p class="welcome">
+Dos almas, una complicidad y un deseo que nunca deja de descubrirse.
+Aquí no existen las inhibiciones, solo lo que nos atrevemos a compartir y vivir juntos.
+</p>
+
+<div class="line"></div>
+
+<h2>Nuestra historia comenzó</h2>
+<p>7 de septiembre de 2025</p>
+
+<div class="counter">
+  <div class="unit">
+    <span class="number" id="months">0</span>
+    <span class="label">MESES</span>
+  </div>
+
+  <div class="unit">
+    <span class="number" id="days">0</span>
+    <span class="label">DÍAS</span>
+  </div>
+</div>
+
+<h2 id="total"></h2>
+
+<footer>SOLO NOSOTROS · S & G</footer>
+
+</div>
+
+<script>
+function updateCounter() {
+  const start = new Date(2025, 8, 7);
+  const now = new Date();
+
+  let months = (now.getFullYear() - start.getFullYear()) * 12
+    + now.getMonth() - start.getMonth();
+
+  let anniversary = new Date(
+    start.getFullYear(),
+    start.getMonth() + months,
+    start.getDate()
+  );
+
+  if (now < anniversary) {
+    months--;
+    anniversary = new Date(
+      start.getFullYear(),
+      start.getMonth() + months,
+      start.getDate()
+    );
+  }
+
+  const remainingDays = Math.floor(
+    (now - anniversary) / 86400000
+  );
+
+  const totalDays = Math.floor(
+    (now - start) / 86400000
+  );
+
+  document.getElementById("months").textContent = months;
+  document.getElementById("days").textContent = remainingDays;
+  document.getElementById("total").textContent =
+    totalDays + " días compartiendo nuestra historia";
+}
+
+updateCounter();
+</script>
+
+</body>
+</html>
