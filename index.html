@@ -1,818 +1,266 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100c0e">
+<meta name="description" content="S & G — un espacio privado para nuestra historia, deseos y complicidad.">
 <title>S & G | Nuestra complicidad</title>
-
 <style>
-:root {
---black: #100c0e;
---dark: #191114;
---wine: #641d32;
---wine-light: #8b304b;
---gold: #d4b16a;
---cream: #f5e9d5;
---muted: #b8a8a7;
-}
-
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-
-body {
-background: var(--black);
-color: var(--cream);
-font-family: Georgia, 'Times New Roman', serif;
-min-height: 100vh;
-}
-
-header {
-text-align: center;
-padding: 35px 15px 20px;
-background: linear-gradient(180deg, #27151c, var(--black));
-}
-
-.logo {
-color: var(--gold);
-font-size: 43px;
-letter-spacing: 8px;
-}
-
-.subtitle {
-color: var(--muted);
-font-size: 12px;
-letter-spacing: 3px;
-margin-top: 10px;
-}
-
-.line {
-width: 85px;
-height: 1px;
-background: var(--gold);
-margin: 20px auto;
-}
-
-nav {
-display: flex;
-justify-content: center;
-flex-wrap: wrap;
-gap: 8px;
-padding: 15px 10px;
-border-top: 1px solid #49303a;
-border-bottom: 1px solid #49303a;
-background: #171013;
-}
-
-nav button {
-background: transparent;
-color: var(--cream);
-border: 1px solid #593044;
-padding: 10px 13px;
-cursor: pointer;
-border-radius: 4px;
-font-family: inherit;
-font-size: 13px;
-}
-
-nav button.active,
-nav button:hover {
-background: var(--wine);
-border-color: var(--gold);
-color: var(--gold);
-}
-
-main {
-max-width: 900px;
-margin: auto;
-padding: 25px 18px 60px;
-}
-
-.view {
-display: none;
-animation: appear .4s ease;
-}
-
-.view.active {
-display: block;
-}
-
-@keyframes appear {
-from { opacity: 0; transform: translateY(8px); }
-to { opacity: 1; transform: translateY(0); }
-}
-
-h2 {
-color: var(--gold);
-text-align: center;
-font-size: 27px;
-font-weight: normal;
-margin: 20px 0;
-}
-
-h3 {
-color: var(--gold);
-font-weight: normal;
-margin-bottom: 12px;
-}
-
-p {
-line-height: 1.7;
-}
-
-.welcome {
-text-align: center;
-color: var(--cream);
-line-height: 1.9;
-max-width: 650px;
-margin: auto;
-font-size: 16px;
-}
-
-.counter-card {
-background: linear-gradient(145deg, #321823, #171013);
-border: 1px solid #81533f;
-border-radius: 10px;
-padding: 30px 15px;
-text-align: center;
-margin: 30px auto;
-}
-
-.counter-card h3 {
-letter-spacing: 2px;
-}
-
-.counter-number {
-color: var(--gold);
-font-size: 38px;
-margin: 15px 0;
-}
-
-.counter-details {
-color: var(--muted);
-font-size: 13px;
-}
-
-.card {
-background: var(--dark);
-border: 1px solid #49303a;
-border-radius: 8px;
-padding: 20px;
-margin: 15px 0;
-}
-
-.card p {
-color: var(--muted);
-}
-
-input, textarea, select {
-width: 100%;
-padding: 12px;
-margin: 8px 0;
-background: #21171b;
-border: 1px solid #624052;
-border-radius: 5px;
-color: var(--cream);
-font-family: inherit;
-font-size: 14px;
-}
-
-textarea {
-resize: vertical;
-min-height: 90px;
-}
-
-input:focus, textarea:focus, select:focus {
-outline: 1px solid var(--gold);
-}
-
-.action {
-background: var(--wine);
-border: 1px solid var(--gold);
-color: var(--cream);
-padding: 11px 18px;
-border-radius: 5px;
-cursor: pointer;
-font-family: inherit;
-margin-top: 8px;
-}
-
-.action:hover {
-background: var(--wine-light);
-}
-
-.delete {
-background: transparent;
-border: 1px solid #704052;
-color: #d99ba8;
-padding: 6px 10px;
-border-radius: 4px;
-cursor: pointer;
-margin-top: 12px;
-}
-
-.item {
-background: #21171b;
-padding: 16px;
-border-left: 3px solid var(--gold);
-border-radius: 4px;
-margin: 12px 0;
-overflow-wrap: anywhere;
-}
-
-.item small {
-display: block;
-color: var(--gold);
-margin-bottom: 8px;
-}
-
-.item p {
-white-space: pre-wrap;
-}
-
-.item.completed {
-opacity: .6;
-border-left-color: #718b65;
-}
-
-.item.completed p {
-text-decoration: line-through;
-}
-
-.item-actions {
-display: flex;
-gap: 8px;
-flex-wrap: wrap;
-}
-
-.empty {
-text-align: center;
-color: var(--muted);
-padding: 25px 10px;
-font-style: italic;
-}
-
-.chat-box {
-background: #171013;
-border: 1px solid #49303a;
-border-radius: 8px;
-padding: 15px;
-min-height: 250px;
-max-height: 420px;
-overflow-y: auto;
-}
-
-.message {
-background: #3a1d29;
-border: 1px solid #674052;
-padding: 12px;
-border-radius: 8px;
-margin: 10px 0;
-max-width: 85%;
-}
-
-.message.gregory {
-margin-left: auto;
-background: #29232a;
-}
-
-.message small {
-color: var(--gold);
-display: block;
-margin-bottom: 6px;
-}
-
-.message p {
-white-space: pre-wrap;
-}
-
-.message button {
-margin-top: 8px;
-}
-
-.notice {
-border: 1px solid #755637;
-background: #251c17;
-color: #d9c39d;
-padding: 13px;
-border-radius: 5px;
-font-size: 12px;
-line-height: 1.6;
-margin: 15px 0;
-}
-
-footer {
-text-align: center;
-color: var(--gold);
-padding: 25px 10px;
-border-top: 1px solid #49303a;
-font-size: 13px;
-letter-spacing: 2px;
-}
-
-@media (max-width: 500px) {
-.logo { font-size: 34px; }
-nav { gap: 6px; }
-nav button { padding: 9px; font-size: 12px; }
-.counter-number { font-size: 30px; }
-}
+:root{--black:#100c0e;--dark:#191114;--wine:#641d32;--wine2:#8b304b;--gold:#d4b16a;--cream:#f5e9d5;--muted:#b8a8a7;--line:#49303a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:34px 15px 22px;background:linear-gradient(180deg,#27151c,var(--black))}
+.logo{color:var(--gold);font-size:43px;letter-spacing:8px}
+.subtitle{color:var(--muted);font-size:11px;letter-spacing:3px;margin-top:10px}
+.line{width:85px;height:1px;background:var(--gold);margin:20px auto}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#171013}
+nav button,.nav-link{background:transparent;color:var(--cream);border:1px solid #593044;padding:10px 13px;cursor:pointer;border-radius:4px;font-family:inherit;font-size:13px;text-decoration:none}
+nav button.active,nav button:hover,.nav-link:hover{background:var(--wine);border-color:var(--gold);color:var(--gold)}
+main{max-width:900px;margin:auto;padding:25px 18px 55px}
+.view{display:none;animation:appear .35s ease}.view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+h2{color:var(--gold);text-align:center;font-size:27px;font-weight:normal;margin:20px 0}
+h3{color:var(--gold);font-weight:normal;margin-bottom:12px}
+p{line-height:1.7}
+.welcome{text-align:center;max-width:650px;margin:auto;font-size:16px;line-height:1.9}
+.counter-card{background:linear-gradient(145deg,#321823,#171013);border:1px solid #81533f;border-radius:10px;padding:27px 15px;text-align:center;margin:30px auto}
+.counter-card h3{letter-spacing:2px}
+.counter-number{color:var(--gold);font-size:36px;margin:15px 0}
+.counter-details{color:var(--muted);font-size:13px}
+.counter-units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:560px;margin:20px auto}
+.unit{background:#21171b;border:1px solid #624052;border-radius:7px;padding:12px 5px}
+.unit strong{display:block;color:var(--gold);font-size:23px;font-weight:normal}
+.unit span{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:5px;text-transform:uppercase}
+.signature{font-size:12px;color:#d8c7ad;font-style:italic;letter-spacing:.25px;margin-top:14px}
+.card{background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:20px;margin:15px 0}
+.card p{color:var(--muted)}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#21171b;border:1px solid #624052;border-radius:5px;color:var(--cream);font-family:inherit;font-size:14px}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}
+.action{background:var(--wine);border:1px solid var(--gold);color:var(--cream);padding:11px 18px;border-radius:5px;cursor:pointer;font-family:inherit;margin-top:8px}
+.action:hover{background:var(--wine2)}
+.delete{background:transparent;border:1px solid #704052;color:#d99ba8;padding:6px 10px;border-radius:4px;cursor:pointer;margin-top:12px}
+.item{background:#21171b;padding:16px;border-left:3px solid var(--gold);border-radius:4px;margin:12px 0;overflow-wrap:anywhere}
+.item small{display:block;color:var(--gold);margin-bottom:8px}
+.item p{white-space:pre-wrap;color:var(--muted)}
+.item.completed{opacity:.65;border-left-color:#718b65}
+.item.completed h3{text-decoration:line-through}
+.item-actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--muted);padding:25px 10px;font-style:italic}
+.notice{border:1px solid #755637;background:#251c17;color:#d9c39d;padding:13px;border-radius:5px;font-size:12px;line-height:1.6;margin:15px 0}
+footer{text-align:center;color:var(--gold);padding:22px 10px;border-top:1px solid var(--line);font-size:12px;letter-spacing:1.5px}
+@media(max-width:520px){.logo{font-size:35px}.counter-number{font-size:29px}.counter-units{gap:5px}.unit{padding:10px 2px}.unit strong{font-size:20px}nav button,.nav-link{padding:9px;font-size:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<div class="logo">S & G</div>
-<div class="line"></div>
-<p class="subtitle">DOS ALMAS · UNA COMPLICIDAD</p>
+  <div class="logo">S &amp; G</div><div class="line"></div>
+  <p class="subtitle">DOS ALMAS · UNA COMPLICIDAD</p>
 </header>
-
-<nav>
-<button class="active" data-view="inicio">Inicio</button>
-<button data-view="historia">Nuestra historia</button>
-<button data-view="retos">Retos</button>
-<button data-view="deseos">Deseos</button>
-<button data-view="chat">Nuestro chat</button>
-<a href="juegos.html" style="background:transparent;color:var(--cream);border:1px solid #593044;padding:10px 13px;border-radius:4px;font-family:inherit;font-size:13px;text-decoration:none;">Juegos</a>
-  
+<nav aria-label="Navegación principal">
+  <button class="active" data-view="inicio">Inicio</button>
+  <button data-view="historia">Nuestra historia</button>
+  <button data-view="retos">Retos</button>
+  <button data-view="deseos">Deseos</button>
+  <a class="nav-link" href="juegos.html">Juegos</a>
 </nav>
-
 <main>
-
 <section id="inicio" class="view active">
-
-<h2>Bienvenidos a nuestro mundo</h2>
-
-<div class="line"></div>
-
-<p class="welcome">
-Dos almas, una complicidad y un deseo que nunca deja de descubrirse.
-Aquí no existen las inhibiciones, solo lo que nos atrevemos
-a compartir y vivir juntos.
-</p>
-
-<div class="counter-card">
-<h3>NUESTRO TIEMPO JUNTOS</h3>
-<p class="counter-number" id="days">Calculando...</p>
-<p class="counter-details" id="counterDetails"></p>
-<div class="line"></div>
-<p class="counter-details">
-Desde el 7 de septiembre de 2025
-</p>
-</div>
-
-<div class="card">
-<h3>Una historia que seguimos escribiendo</h3>
-<p>
-Este espacio es nuestro. Un lugar para guardar recuerdos,
-cumplir desafíos, compartir deseos y conservar esos pequeños
-detalles que hacen especial nuestra complicidad.
-</p>
-</div>
-
+  <h2>Bienvenidos a nuestro mundo</h2><div class="line"></div>
+  <p class="welcome">Dos almas, una complicidad y un deseo que nunca deja de descubrirse. Aquí no existen las inhibiciones, solo lo que nos atrevemos a compartir y vivir juntos.</p>
+  <div class="counter-card">
+    <h3>NUESTRO TIEMPO JUNTOS</h3>
+    <p class="counter-number" id="totalDays">Calculando...</p>
+    <p class="counter-details" id="calendarTime"></p>
+    <div class="counter-units" aria-label="Tiempo transcurrido">
+      <div class="unit"><strong id="hours">00</strong><span>Horas</span></div>
+      <div class="unit"><strong id="minutes">00</strong><span>Minutos</span></div>
+      <div class="unit"><strong id="seconds">00</strong><span>Segundos</span></div>
+      <div class="unit"><strong id="months">00</strong><span>Meses totales</span></div>
+    </div>
+    <div class="line"></div>
+    <p class="counter-details">Desde el 7 de septiembre de 2025</p>
+    <p class="signature">Esto fue creado con el fin de hacer sonreír a mi amado esposo G.</p>
+  </div>
+  <div class="card"><h3>Una historia que seguimos escribiendo</h3><p>Este espacio es nuestro. Un lugar para guardar recuerdos, cumplir desafíos, compartir deseos y conservar esos pequeños detalles que hacen especial nuestra complicidad.</p></div>
 </section>
 
 <section id="historia" class="view">
-
-<h2>Nuestra historia</h2>
-
-<p class="welcome">
-Cada fecha tiene algo que contar. Guardemos aquí los momentos
-que queremos recordar.
-</p>
-
-<div class="card">
-<h3>Agregar un recuerdo</h3>
-
-<form id="storyForm">
-<input type="date" id="storyDate" required>
-<input type="text" id="storyTitle"
-placeholder="Título del recuerdo" required>
-<textarea id="storyDescription"
-placeholder="Cuéntanos qué ocurrió..."></textarea>
-<button class="action" type="submit">
-Guardar recuerdo
-</button>
-</form>
-</div>
-
-<div id="storyList"></div>
-
+  <h2>Nuestra historia</h2>
+  <p class="welcome">Cada fecha tiene algo que contar. Guardemos aquí los momentos que queremos recordar.</p>
+  <div class="card"><h3>Agregar un recuerdo</h3>
+    <form id="storyForm">
+      <input type="date" id="storyDate" required>
+      <input type="text" id="storyTitle" placeholder="Título del recuerdo" maxlength="100" required>
+      <textarea id="storyDescription" placeholder="Cuéntanos qué ocurrió..."></textarea>
+      <button class="action" type="submit">Guardar recuerdo</button>
+    </form>
+  </div>
+  <div id="storyList"></div>
 </section>
 
 <section id="retos" class="view">
-
-<h2>Nuestros retos</h2>
-
-<p class="welcome">
-Pequeños desafíos para salir de la rutina y seguir descubriéndonos.
-</p>
-
-<div class="card">
-<h3>Crear un nuevo reto</h3>
-
-<form id="challengeForm">
-<input type="text" id="challengeTitle"
-placeholder="Nombre del reto" required>
-<textarea id="challengeDescription"
-placeholder="¿En qué consiste?"></textarea>
-<button class="action" type="submit">
-Agregar reto
-</button>
-</form>
-</div>
-
-<div id="challengeList"></div>
-
+  <h2>Nuestros retos</h2>
+  <p class="welcome">Pequeños desafíos para salir de la rutina y seguir descubriéndonos.</p>
+  <div class="card"><h3>Crear un nuevo reto</h3>
+    <form id="challengeForm">
+      <label for="challengeCreator">¿Quién está creando este reto?</label>
+      <select id="challengeCreator" required><option value="Sherly">Sherly</option><option value="Gregory">Gregory</option></select>
+      <label for="challengeTitle">Nombre del reto</label>
+      <input type="text" id="challengeTitle" placeholder="Nombre del reto" maxlength="100" required>
+      <label for="challengeDescription">Descripción</label>
+      <textarea id="challengeDescription" placeholder="¿En qué consiste?"></textarea>
+      <p class="counter-details" id="challengeRecipient">Este reto será dirigido a Gregory.</p>
+      <button class="action" type="submit">Enviar reto</button>
+    </form>
+  </div>
+  <div id="challengeList"></div>
 </section>
 
 <section id="deseos" class="view">
-
-<h2>Nuestros deseos</h2>
-
-<p class="welcome">
-Sueños, experiencias y aventuras que queremos vivir juntos.
-</p>
-
-<div class="card">
-<h3>Agregar un deseo</h3>
-
-<form id="wishForm">
-<input type="text" id="wishTitle"
-placeholder="¿Qué queremos vivir?" required>
-<textarea id="wishDescription"
-placeholder="Describe ese deseo..."></textarea>
-<button class="action" type="submit">
-Guardar deseo
-</button>
-</form>
-</div>
-
-<div id="wishList"></div>
-
+  <h2>Nuestros deseos</h2>
+  <p class="welcome">Sueños, experiencias y aventuras que queremos vivir juntos.</p>
+  <div class="card"><h3>Agregar un deseo</h3>
+    <form id="wishForm">
+      <input type="text" id="wishTitle" placeholder="¿Qué queremos vivir?" maxlength="100" required>
+      <textarea id="wishDescription" placeholder="Describe ese deseo..."></textarea>
+      <button class="action" type="submit">Guardar deseo</button>
+    </form>
+  </div>
+  <div id="wishList"></div>
 </section>
-
-<section id="chat" class="view">
-
-<h2>Nuestro chat</h2>
-
-<p class="welcome">
-Un espacio para dejar palabras, pensamientos y mensajes.
-</p>
-
-<div class="notice">
-Esta es una primera versión de demostración. Los mensajes se
-guardan únicamente en el navegador y dispositivo donde se escriben.
-Todavía no existe comunicación entre dos teléfonos.
-La conexión privada entre ambos se implementará posteriormente.
-</div>
-
-<div class="card">
-<label for="sender">¿Quién está escribiendo?</label>
-
-<select id="sender">
-<option value="sherly">Sherly</option>
-<option value="gregory">Gregory</option>
-</select>
-
-<textarea id="messageText"
-placeholder="Escribe algo para tu persona especial..."></textarea>
-
-<button class="action" id="sendMessage">
-Enviar mensaje
-</button>
-</div>
-
-<div class="chat-box" id="chatMessages"></div>
-
-</section>
-
 </main>
-
-<footer>
-S & G · NUESTRA HISTORIA, NUESTRA COMPLICIDAD
-</footer>
+<footer>S &amp; G · NUESTRA HISTORIA, NUESTRA COMPLICIDAD</footer>
 
 <script>
-
-const STORAGE_KEY = "sg_app_data_v1";
-
-function loadData() {
-try {
-return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
-stories: [],
-challenges: [],
-wishes: [],
-messages: []
-};
-} catch {
-return {
-stories: [],
-challenges: [],
-wishes: [],
-messages: []
-};
+const STORAGE_KEY = "sg_app_data_v2";
+const emptyData = () => ({stories:[], challenges:[], wishes:[]});
+function loadData(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved) return {...emptyData(), ...saved};
+    // Conserva los recuerdos, retos y deseos guardados por la primera versión.
+    const old = JSON.parse(localStorage.getItem("sg_app_data_v1"));
+    return old ? {stories:old.stories||[], challenges:old.challenges||[], wishes:old.wishes||[]} : emptyData();
+  } catch { return emptyData(); }
 }
-}
-
 let data = loadData();
+function saveData(){localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
 
-function saveData() {
-localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function escapeHTML(value) {
-return String(value ?? "").replace(/[&<>"']/g, char => ({
-"&": "&amp;",
-"<": "&lt;",
-">": "&gt;",
-'"': "&quot;",
-"'": "&#039;"
-})[char]);
-}
-
-/* NAVEGACIÓN */
-
-document.querySelectorAll("nav button").forEach(button => {
-button.addEventListener("click", () => {
-document.querySelectorAll("nav button").forEach(b =>
-b.classList.remove("active")
-);
-
-document.querySelectorAll(".view").forEach(section =>
-section.classList.remove("active")
-);
-
-button.classList.add("active");
-
-document.getElementById(button.dataset.view)
-.classList.add("active");
-});
+// Navegación entre apartados.
+document.querySelectorAll("nav button[data-view]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(button.dataset.view).classList.add("active");
+  });
 });
 
-/* CONTADOR DE RELACIÓN */
-
-function updateCounter() {
-const start = new Date(2025, 8, 7);
-const today = new Date();
-
-let years = today.getFullYear() - start.getFullYear();
-let months = today.getMonth() - start.getMonth();
-let days = today.getDate() - start.getDate();
-
-if (days < 0) {
-months--;
-const previousMonth = new Date(
-today.getFullYear(),
-today.getMonth(),
-0
-);
-days += previousMonth.getDate();
+// Contador en tiempo real desde el 7 de septiembre de 2025.
+const relationshipStart = new Date(2025,8,7,0,0,0);
+function calendarDifference(from,to){
+  let years=to.getFullYear()-from.getFullYear();
+  let months=to.getMonth()-from.getMonth();
+  let days=to.getDate()-from.getDate();
+  if(days<0){
+    months--;
+    days += new Date(to.getFullYear(),to.getMonth(),0).getDate();
+  }
+  if(months<0){years--;months+=12;}
+  return {years,months,days};
 }
-
-if (months < 0) {
-years--;
-months += 12;
+function updateCounter(){
+  const now=new Date();
+  if(now<relationshipStart) return;
+  const elapsed=now-relationshipStart;
+  const totalSeconds=Math.floor(elapsed/1000);
+  const totalDays=Math.floor(totalSeconds/86400);
+  const remainder=totalSeconds%86400;
+  const diff=calendarDifference(relationshipStart,now);
+  const totalMonths=diff.years*12+diff.months;
+  document.getElementById("totalDays").textContent=totalDays.toLocaleString("es-DO")+" días juntos";
+  document.getElementById("calendarTime").textContent=`${diff.years} años · ${diff.months} meses · ${diff.days} días`;
+  document.getElementById("hours").textContent=String(Math.floor(remainder/3600)).padStart(2,"0");
+  document.getElementById("minutes").textContent=String(Math.floor((remainder%3600)/60)).padStart(2,"0");
+  document.getElementById("seconds").textContent=String(totalSeconds%60).padStart(2,"0");
+  document.getElementById("months").textContent=String(totalMonths).padStart(2,"0");
 }
+updateCounter(); setInterval(updateCounter,1000);
 
-const totalDays = Math.floor(
-(new Date(today.getFullYear(), today.getMonth(), today.getDate()) -
-start) / 86400000
-);
-
-document.getElementById("days").textContent =
-totalDays.toLocaleString("es-DO") + " días";
-
-document.getElementById("counterDetails").textContent =
-`${years} años · ${months} meses · ${days} días`;
-}
-
-updateCounter();
-
-/* NUESTRA HISTORIA */
-
-document.getElementById("storyForm").addEventListener("submit", e => {
-e.preventDefault();
-
-data.stories.push({
-id: Date.now(),
-date: document.getElementById("storyDate").value,
-title: document.getElementById("storyTitle").value,
-description: document.getElementById("storyDescription").value
+// Nuestra historia.
+document.getElementById("storyForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.stories.push({id:Date.now(),date:document.getElementById("storyDate").value,title:document.getElementById("storyTitle").value.trim(),description:document.getElementById("storyDescription").value.trim()});
+  saveData();e.target.reset();renderStories();
 });
+function renderStories(){
+  const list=document.getElementById("storyList");
+  if(!data.stories.length){list.innerHTML='<p class="empty">Aquí comenzarán a vivir nuestros recuerdos.</p>';return;}
+  list.innerHTML=[...data.stories].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(item=>`
+    <article class="item"><small>${escapeHTML(item.date)}</small><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>
+    <button class="delete" onclick="deleteItem('stories',${Number(item.id)})">Eliminar recuerdo</button></article>`).join("");
+}
 
-saveData();
-e.target.reset();
-renderStories();
+// Cada reto queda asignado automáticamente a la otra persona.
+const creatorSelect=document.getElementById("challengeCreator");
+function updateRecipient(){
+  const recipient=creatorSelect.value==="Sherly"?"Gregory":"Sherly";
+  document.getElementById("challengeRecipient").textContent=`Este reto será dirigido a ${recipient}.`;
+}
+creatorSelect.addEventListener("change",updateRecipient);updateRecipient();
+document.getElementById("challengeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const creator=creatorSelect.value;
+  const recipient=creator==="Sherly"?"Gregory":"Sherly";
+  data.challenges.push({id:Date.now(),creator,recipient,title:document.getElementById("challengeTitle").value.trim(),description:document.getElementById("challengeDescription").value.trim(),completed:false,createdAt:new Date().toISOString()});
+  saveData();e.target.reset();creatorSelect.value=creator;updateRecipient();renderChallenges();
 });
-
-function renderStories() {
-const list = document.getElementById("storyList");
-
-if (!data.stories.length) {
-list.innerHTML = '<p class="empty">Aquí comenzarán a vivir nuestros recuerdos.</p>';
-return;
+function renderChallenges(){
+  const list=document.getElementById("challengeList");
+  if(!data.challenges.length){list.innerHTML='<p class="empty">Todavía no hay retos. ¡Creemos el primero!</p>';return;}
+  list.innerHTML=[...data.challenges].reverse().map(item=>`
+    <article class="item ${item.completed?"completed":""}">
+      <small>Creado por ${escapeHTML(item.creator||"Pareja")} · Dirigido a ${escapeHTML(item.recipient||"ambos")}</small>
+      <h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>
+      <div class="item-actions">
+        <button class="action" onclick="toggleChallenge(${Number(item.id)})">${item.completed?"Marcar pendiente":"Marcar cumplido"}</button>
+        <button class="delete" onclick="deleteItem('challenges',${Number(item.id)})">Eliminar reto</button>
+      </div>
+    </article>`).join("");
+}
+function toggleChallenge(id){
+  const item=data.challenges.find(x=>x.id===id);
+  if(item){item.completed=!item.completed;saveData();renderChallenges();}
 }
 
-list.innerHTML = [...data.stories]
-.sort((a,b) => b.date.localeCompare(a.date))
-.map(item => `
-<div class="item">
-<small>${escapeHTML(item.date)}</small>
-<h3>${escapeHTML(item.title)}</h3>
-<p>${escapeHTML(item.description)}</p>
-<button class="delete"
-onclick="deleteItem('stories', ${item.id})">
-Eliminar recuerdo
-</button>
-</div>
-`).join("");
-}
-
-/* RETOS */
-
-document.getElementById("challengeForm").addEventListener("submit", e => {
-e.preventDefault();
-
-data.challenges.push({
-id: Date.now(),
-title: document.getElementById("challengeTitle").value,
-description: document.getElementById("challengeDescription").value,
-completed: false
+// Deseos compartidos.
+document.getElementById("wishForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  data.wishes.push({id:Date.now(),title:document.getElementById("wishTitle").value.trim(),description:document.getElementById("wishDescription").value.trim(),completed:false});
+  saveData();e.target.reset();renderWishes();
 });
-
-saveData();
-e.target.reset();
-renderChallenges();
-});
-
-function renderChallenges() {
-const list = document.getElementById("challengeList");
-
-if (!data.challenges.length) {
-list.innerHTML = '<p class="empty">Todavía no hay retos. ¡Creemos el primero!</p>';
-return;
+function renderWishes(){
+  const list=document.getElementById("wishList");
+  if(!data.wishes.length){list.innerHTML='<p class="empty">Aquí guardaremos todo lo que soñamos vivir juntos.</p>';return;}
+  list.innerHTML=data.wishes.map(item=>`
+    <article class="item ${item.completed?"completed":""}"><h3>${escapeHTML(item.title)}</h3><p>${escapeHTML(item.description)}</p>
+      <div class="item-actions"><button class="action" onclick="toggleWish(${Number(item.id)})">${item.completed?"Marcar pendiente":"Deseo realizado"}</button>
+      <button class="delete" onclick="deleteItem('wishes',${Number(item.id)})">Eliminar</button></div>
+    </article>`).join("");
 }
+function toggleWish(id){const item=data.wishes.find(x=>x.id===id);if(item){item.completed=!item.completed;saveData();renderWishes();}}
 
-list.innerHTML = data.challenges.map(item => `
-<div class="item ${item.completed ? "completed" : ""}">
-<h3>${escapeHTML(item.title)}</h3>
-<p>${escapeHTML(item.description)}</p>
-
-<div class="item-actions">
-<button class="action"
-onclick="toggleChallenge(${item.id})">
-${item.completed ? "Marcar pendiente" : "Marcar cumplido"}
-</button>
-
-<button class="delete"
-onclick="deleteItem('challenges', ${item.id})">
-Eliminar
-</button>
-</div>
-</div>
-`).join("");
+function deleteItem(section,id){
+  if(!confirm("¿Seguro que deseas eliminar este elemento?"))return;
+  data[section]=data[section].filter(item=>item.id!==id);saveData();
+  if(section==="stories")renderStories();
+  if(section==="challenges")renderChallenges();
+  if(section==="wishes")renderWishes();
 }
-
-function toggleChallenge(id) {
-const item = data.challenges.find(x => x.id === id);
-
-if (item) {
-item.completed = !item.completed;
-saveData();
-renderChallenges();
-}
-}
-
-/* DESEOS */
-
-document.getElementById("wishForm").addEventListener("submit", e => {
-e.preventDefault();
-
-data.wishes.push({
-id: Date.now(),
-title: document.getElementById("wishTitle").value,
-description: document.getElementById("wishDescription").value,
-completed: false
-});
-
-saveData();
-e.target.reset();
-renderWishes();
-});
-
-function renderWishes() {
-const list = document.getElementById("wishList");
-
-if (!data.wishes.length) {
-list.innerHTML = '<p class="empty">Aquí guardaremos todo lo que soñamos vivir juntos.</p>';
-return;
-}
-
-list.innerHTML = data.wishes.map(item => `
-<div class="item ${item.completed ? "completed" : ""}">
-<h3>${escapeHTML(item.title)}</h3>
-<p>${escapeHTML(item.description)}</p>
-
-<div class="item-actions">
-<button class="action"
-onclick="toggleWish(${item.id})">
-${item.completed ? "Marcar pendiente" : "Deseo realizado"}
-</button>
-
-<button class="delete"
-onclick="deleteItem('wishes', ${item.id})">
-Eliminar
-</button>
-</div>
-</div>
-`).join("");
-}
-
-function toggleWish(id) {
-const item = data.wishes.find(x => x.id === id);
-
-if (item) {
-item.completed = !item.completed;
-saveData();
-renderWishes();
-}
-}
-
-/* CHAT */
-
-document.getElementById("sendMessage").addEventListener("click", () => {
-const text = document.getElementById("messageText").value.trim();
-
-if (!text) return;
-
-data.messages.push({
-id: Date.now(),
-sender: document.getElementById("sender").value,
-text: text,
-date: new Date().toLocaleString("es-DO")
-});
-
-saveData();
-
-document.getElementById("messageText").value = "";
-
-renderMessages();
-});
-
-function renderMessages() {
-const box = document.getElementById("chatMessages");
-
-if (!data.messages.length) {
-box.innerHTML = '<p class="empty">Todavía no hay mensajes. Este espacio espera sus primeras palabras.</p>';
-return;
-}
-
-box.innerHTML = data.messages.map(message => `
-<div class="message ${message.sender}">
-<small>
-${message.sender === "sherly" ? "Sherly" : "Gregory"}
-· ${escapeHTML(message.date)}
-</small>
-
-<p>${escapeHTML(message.text)}</p>
-
-<button class="delete"
-onclick="deleteItem('messages', ${message.id})">
-Eliminar mensaje
-</button>
-</div>
-`).join("");
-
-box.scrollTop = box.scrollHeight;
-}
-
-/* ELIMINAR ELEMENTOS */
-
-function deleteItem(section, id) {
-if (!confirm("¿Seguro que deseas eliminar este elemento?")) return;
-
-data[section] = data[section].filter(item => item.id !== id);
-
-saveData();
-
-if (section === "stories") renderStories();
-if (section === "challenges") renderChallenges();
-if (section === "wishes") renderWishes();
-if (section === "messages") renderMessages();
-}
-
-/* CARGAR CONTENIDO GUARDADO */
-
-renderStories();
-renderChallenges();
-renderWishes();
-renderMessages();
-
+renderStories();renderChallenges();renderWishes();
 </script>
-
 </body>
 </html>
