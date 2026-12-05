@@ -52,6 +52,21 @@ input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}
 footer{text-align:center;color:var(--gold);padding:22px 10px;border-top:1px solid var(--line);font-size:12px;letter-spacing:1.5px}
 @media(max-width:520px){.logo{font-size:35px}.counter-number{font-size:29px}.counter-units{gap:5px}.unit{padding:10px 2px}.unit strong{font-size:20px}nav button,.nav-link{padding:9px;font-size:12px}}
 </style>
+  <!-- Código de conexión con Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://snxpgqscmppjyydnyjsc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_l5wmrWIteD0tnB79gQKZgQ_sBKyw3l0
+";
+
+const supabaseClient = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+</script>
+
+</head>
+
 </head>
 <body>
 <header>
