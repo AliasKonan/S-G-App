@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c0e">
+<title>S & G | Juegos</title>
+<style>
+:root{--black:#100c0e;--dark:#191114;--wine:#641d32;--wine2:#8b304b;--gold:#d4b16a;--cream:#f5e9d5;--muted:#b8a8a7}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:var(--cream);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+header{text-align:center;padding:30px 15px 18px;background:linear-gradient(180deg,#27151c,var(--black))}
+.logo{font-size:42px;letter-spacing:8px;color:var(--gold)}.subtitle{font-size:12px;letter-spacing:3px;color:var(--muted);margin-top:9px}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px 10px;border-block:1px solid #49303a;background:#171013}
+nav a,button{font:inherit}nav a{color:var(--cream);text-decoration:none;border:1px solid #593044;border-radius:4px;padding:9px 13px}
+nav a:hover{background:var(--wine);border-color:var(--gold);color:var(--gold)}
+main{max-width:950px;margin:auto;padding:22px 16px 55px}.intro{text-align:center;color:var(--muted);line-height:1.7;max-width:700px;margin:0 auto 20px}
+h1,h2,h3{color:var(--gold);font-weight:normal;text-align:center}h1{font-size:27px}h2{font-size:23px;margin:8px 0 15px}h3{font-size:19px;margin:4px 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+.tab,.action{background:var(--wine);color:var(--cream);border:1px solid var(--gold);border-radius:5px;padding:10px 14px;cursor:pointer}
+.tab.active,.tab:hover,.action:hover{background:var(--wine2);color:var(--gold)}
+.game{display:none}.game.active{display:block}.card{background:var(--dark);border:1px solid #49303a;border-radius:9px;padding:19px;margin:14px 0}
+.result{min-height:54px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--gold);font-size:21px;line-height:1.5;padding:12px;background:#21171b;border:1px solid #624052;border-radius:6px;margin:12px 0}
+.dice-grid,.roulette-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roulette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.die,.wheel{background:#21171b;border:1px solid #624052;border-radius:7px;padding:14px;text-align:center}
+.die .result{font-size:17px;min-height:75px}
+label{display:block;color:var(--gold);margin:12px 0 5px}select{width:100%;padding:11px;background:#21171b;color:var(--cream);border:1px solid #624052;border-radius:5px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}.center{text-align:center}.wide{width:100%;margin-top:12px}
+footer{text-align:center;color:var(--gold);padding:24px 10px;border-top:1px solid #49303a;font-size:12px;letter-spacing:2px}
+@media(max-width:620px){.dice-grid{grid-template-columns:1fr}.roulette-grid{grid-template-columns:1fr}.logo{font-size:34px}}
+</style>
+</head>
+<body>
+<header><div class="logo">S &amp; G</div><div style="width:85px;height:1px;background:var(--gold);margin:18px auto"></div><p class="subtitle">JUEGOS · COMPLICIDAD · CONEXIÓN</p></header>
+<nav><a href="index.html">Volver a S &amp; G</a></nav>
+<main>
+<h1>Nuestro espacio de juegos</h1>
+<p class="intro">Un espacio para jugar, conversar, sorprenderse y descubrirse. Todo se puede adaptar: cualquiera puede pasar, cambiar una opción o detener el juego cuando quiera.</p>
+<div class="tabs">
+<button class="tab active" data-game="dados">Dados del deseo</button>
+<button class="tab" data-game="cartas">Cartas prohibidas</button>
+<button class="tab" data-game="ruletas">Ruletas</button>
+<button class="tab" data-game="noche">Noche sorpresa</button>
+</div>
+
+<section class="game active" id="dados">
+<div class="card">
+<h2>Dados del deseo</h2>
+<p class="note center">Tres dados independientes: acción, zona y tiempo. Puedes lanzar los tres o repetir solo uno. 10 × 10 × 6 = 600 combinaciones.</p>
+<div class="dice-grid">
+<div class="die"><h3>Acción</h3><div class="result" id="dieAction">—</div><button class="action wide" onclick="rollDie('action')">Lanzar acción</button></div>
+<div class="die"><h3>Zona</h3><div class="result" id="dieZone">—</div><button class="action wide" onclick="rollDie('zone')">Lanzar zona</button></div>
+<div class="die"><h3>Tiempo</h3><div class="result" id="dieTime">—</div><button class="action wide" onclick="rollDie('time')">Lanzar tiempo</button></div>
+</div>
+<button class="action wide" onclick="rollAll()">Lanzar los tres dados</button>
+<p class="note center" id="diceSummary" aria-live="polite">El resultado aparecerá aquí.</p>
+</div></section>
+
+<section class="game" id="cartas">
+<div class="card">
+<h2>Cartas prohibidas</h2>
+<p class="note center">Cinco modalidades mezcladas al azar. Una carta no vuelve a salir hasta que se agote la baraja.</p>
+<div class="result" id="cardMode">La próxima carta te espera…</div>
+<div class="result" id="cardText" style="min-height:110px">Pulsa «Sacar una carta» para comenzar.</div>
+<button class="action wide" onclick="drawCard()">Sacar una carta</button>
+<button class="action wide" style="background:transparent" onclick="resetDeck()">Mezclar de nuevo la baraja</button>
+<p class="note center" id="deckCount">Cartas disponibles: 25</p>
+</div></section>
+
+<section class="game" id="ruletas">
+<div class="card">
+<h2>Cinco ruletas independientes</h2>
+<p class="note center">Cada ruleta tiene su propio resultado y se puede girar sin afectar las demás.</p>
+<div class="roulette-grid" id="wheels"></div>
+</div></section>
+
+<section class="game" id="noche">
+<div class="card">
+<h2>Noche sorpresa</h2>
+<p class="note center">Arma una pequeña experiencia a su medida. El orden se mezcla y pueden cambiar cualquier paso.</p>
+<label for="intensity">Intensidad</label>
+<select id="intensity"><option value="Suave">Suave: romántica y tranquila</option><option value="Coqueta">Coqueta: juguetona y sugerente</option><option value="Atrevida">Atrevida: más desafiante</option></select>
+<label for="duration">Duración aproximada</label>
+<select id="duration"><option>15 minutos</option><option selected>30 minutos</option><option>45 minutos</option><option>60 minutos</option></select>
+<label>Juegos que quieren incluir</label>
+<div class="note"><label><input type="checkbox" class="pick" value="Dados del deseo" checked> Dados del deseo</label><label><input type="checkbox" class="pick" value="Cartas prohibidas" checked> Cartas prohibidas</label><label><input type="checkbox" class="pick" value="Ruletas" checked> Ruletas</label><label><input type="checkbox" class="pick" value="Conversación íntima"> Conversación íntima</label><label><input type="checkbox" class="pick" value="Baile o masaje"> Baile o masaje</label></div>
+<button class="action wide" onclick="makeNight()">Crear nuestra noche</button>
+<div class="result" id="nightPlan" style="min-height:120px">Su plan aparecerá aquí.</div>
+<button class="action wide" style="background:transparent" onclick="makeNight()">Sorpréndenos con otro orden</button>
+</div></section>
+<p class="note center">Recuerden: el consentimiento, la comodidad y la diversión de ambos están primero. Siempre pueden decir «paso» o cambiar el reto.</p>
+</main>
+<footer>S &amp; G · NUESTRA HISTORIA, NUESTRA COMPLICIDAD</footer>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.game').forEach(x=>x.classList.toggle('active',x.id===b.dataset.game));
+}));
+const dice={
+ action:['Dar un beso lento','Susurrar algo al oído','Regalar un masaje','Mirarse a los ojos','Dar un abrazo prolongado','Hacer una pregunta atrevida','Elegir una canción y bailar','Decir tres cosas que admiras','Recrear una primera cita','Sorprender con una caricia'],
+ zone:['Manos','Cuello','Hombros','Espalda','Rostro','Cabello','Brazos','Frente','Mejillas','Labios'],
+ time:['30 segundos','1 minuto','2 minutos','3 minutos','5 minutos','10 minutos']
+};
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function rollDie(k){const v=pick(dice[k]);$('die'+k[0].toUpperCase()+k.slice(1)).textContent=v;updateDiceSummary()}
+function rollAll(){rollDie('action');rollDie('zone');rollDie('time')}
+function updateDiceSummary(){const a=$('dieAction').textContent,z=$('dieZone').textContent,t=$('dieTime').textContent;if(a!=='—'&&z!=='—'&&t!=='—')$('diceSummary').textContent=`${a} · ${z} · ${t}. Si alguno prefiere otra opción, puede volver a lanzar ese dado.`}
+const cardDeck=[
+['Pregunta','¿Qué pequeño detalle mío te hace sentir querido/a?'],['Confesión','Confiesa algo bonito que hayas querido decirme y aún no habías dicho.'],['Fantasía','Describe una cita ideal que te gustaría vivir conmigo.'],['Desafío','Durante un minuto, mírame a los ojos y dime qué te gusta de nuestra conexión.'],['Sorpresa','Elige una canción que represente cómo te sientes conmigo y explícame por qué.'],
+['Pregunta','¿Qué recuerdo nuestro te gustaría repetir?'],['Confesión','¿Qué fue lo primero que te llamó la atención de mí?'],['Fantasía','Imagina una escapada de fin de semana solo para nosotros. ¿Cómo sería?'],['Desafío','Dame un beso de la forma que más te gusta recibirlo.'],['Sorpresa','El otro elige: abrazo largo, baile lento o masaje de hombros.'],
+['Pregunta','¿Qué te gustaría que hiciéramos más a menudo como pareja?'],['Confesión','Comparte una inseguridad que te gustaría que yo comprendiera mejor.'],['Fantasía','Inventa una noche temática para sorprenderme.'],['Desafío','Susúrrame algo que normalmente te daría vergüenza decir.'],['Sorpresa','Cada uno dice un deseo sencillo para esta semana.'],
+['Pregunta','¿Qué lugar te gustaría conocer conmigo y por qué?'],['Confesión','¿En qué momento reciente te sentiste especialmente cerca de mí?'],['Fantasía','Describe nuestra cita perfecta sin preocuparte por el presupuesto.'],['Desafío','Elige una zona cómoda para recibir un masaje de dos minutos.'],['Sorpresa','Intercambien los papeles: uno planea un gesto romántico para el otro.'],
+['Pregunta','¿Qué aventura nueva te gustaría probar juntos?'],['Confesión','Dime algo que agradeces de nuestra vida cotidiana.'],['Fantasía','Si tuviéramos una noche sin obligaciones, ¿qué haríamos?'],['Desafío','Baila conmigo una canción completa, sin teléfonos.'],['Sorpresa','Escriban una nota cariñosa para que el otro la encuentre mañana.']
+];
+let deck=[];
+function resetDeck(){deck=[...cardDeck].sort(()=>Math.random()-.5);$('cardText').textContent='Baraja mezclada. ¡A jugar!';$('cardMode').textContent='Lista para comenzar';$('deckCount').textContent='Cartas disponibles: '+deck.length}
+function drawCard(){if(!deck.length){$('cardMode').textContent='Baraja agotada';$('cardText').textContent='Ya salieron todas las cartas. Mezclen de nuevo para otra ronda.';$('deckCount').textContent='Cartas disponibles: 0';return}const c=deck.pop();$('cardMode').textContent=c[0];$('cardText').textContent=c[1];$('deckCount').textContent='Cartas disponibles: '+deck.length}
+const wheelData={
+ 'Acciones':['Beso lento','Abrazo largo','Masaje','Baile juntos','Susurro al oído','Mirada de un minuto','Decir un cumplido','Tomarse de las manos'],
+ 'Zonas':['Manos','Cuello','Hombros','Espalda','Rostro','Cabello','Brazos','Mejillas'],
+ 'Fantasías':['Una escapada','Una cita sorpresa','Una noche temática','Una cena a solas','Un amanecer juntos','Una aventura nueva'],
+ 'Confesiones':['Algo que admiro de ti','Un recuerdo favorito','Un deseo pendiente','Algo que me hace sonreír','Una cosa que agradezco'],
+ 'Desafíos':['Improvisar un baile','Inventar un apodo cariñoso','Planear una cita','Decir tres cumplidos','Un abrazo de dos minutos']
+};
+const wheelEmoji={'Acciones':'♡','Zonas':'✧','Fantasías':'◇','Confesiones':'✉','Desafíos':'♢'};
+function buildWheels(){const root=$('wheels');root.innerHTML='';Object.entries(wheelData).forEach(([name,items],i)=>{const d=document.createElement('div');d.className='wheel';const title=document.createElement('h3');title.textContent=wheelEmoji[name]+' '+name;const result=document.createElement('div');result.className='result';result.id='wheel'+i;result.textContent='Gira para descubrir';const btn=document.createElement('button');btn.className='action wide';btn.textContent='Girar '+name.toLowerCase();btn.addEventListener('click',()=>result.textContent=pick(items));d.append(title,result,btn);root.append(d)})}
+function makeNight(){const selected=[...document.querySelectorAll('.pick:checked')].map(x=>x.value);if(!selected.length){$('nightPlan').textContent='Seleccionen al menos una actividad.';return}selected.sort(()=>Math.random()-.5);const duration=$('duration').value;const intensity=$('intensity').value;$('nightPlan').textContent=`Noche ${intensity.toLowerCase()} · ${duration}\n\n${selected.map((x,i)=>`${i+1}. ${x}`).join('\n')}\n\nTómense su tiempo y adapten cada paso a lo que ambos quieran.`}
+buildWheels();resetDeck();
+</script>
+</body>
+</html>
